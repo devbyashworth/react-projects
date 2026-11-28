@@ -1,0 +1,123 @@
+:root {
+  --bg: color-mix(in oklch, rgb(255 255 255 / 8%) 72%, transparent);
+  --bs:
+    inset 0 1px 0 color-mix(in oklch, rgb(255 255 255 / 12%) 65%, transparent),
+    inset 0 0 0 0.06rem
+      color-mix(in oklch, rgb(255 255 255 / 6%) 55%, transparent);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Poppins, sans-serif;
+  background: #202022;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.nav {
+  position: fixed;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 72px;
+  padding: 0 24px;
+  border-radius: 36px;
+  background: var(--bg);
+  box-shadow: var(--bs);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo {
+  height: 45px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-left: auto;
+  object-fit: cover;
+}
+.menu {
+  flex: 1;
+  padding-left: 24px;
+}
+.menu > ul {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  height: 100%;
+  list-style: none;
+}
+.menu button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.7;
+  font: inherit;
+}
+.menu button:hover,
+.menu button:focus {
+  opacity: 1;
+}
+.submenu {
+  position: fixed;
+  top: 98px;
+  left: -24px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: var(--bs);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s,
+    visibility 0.25s,
+    transform 0.25s;
+}
+.submenu.open {
+  opacity: 1;
+  visibility: visible;
+}
+.submenu > div {
+  display: none;
+}
+.submenu > div.visible {
+  display: block;
+}
+.submenu ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.submenu a {
+  text-decoration: none;
+  color: #fff;
+  opacity: 0.75;
+}
+.submenu a:hover {
+  opacity: 1;
+}
+@media (max-width: 768px) {
+  .nav {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+  .menu > ul {
+    gap: 16px;
+    font-size: 0.9rem;
+  }
+  .submenu {
+    width: calc(100vw - 24px);
+  }
+}
