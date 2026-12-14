@@ -1,0 +1,364 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ========================================
+VARIABLES
+======================================== */
+
+:root {
+  --background: #0a0f14;
+  --card-background: rgb(255 255 255 / 8%);
+  --text: #f9f9f9;
+  --text-muted: rgb(249 249 249 / 55%);
+
+  --menu-overlay: rgb(0 0 0 / 85%);
+
+  --transition: 500ms cubic-bezier(0.32, 0.72, 0, 1);
+  --menu-transition: 450ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ========================================
+RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--background);
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+body.menu-is-open {
+  overflow: hidden;
+}
+
+button {
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ========================================
+MENU TOGGLE
+======================================== */
+
+.menu-toggle {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  z-index: 10;
+
+  display: grid;
+  place-items: center;
+
+  width: 88px;
+  height: 88px;
+
+  border-radius: 0 0 24px 0;
+
+  background: var(--card-background);
+
+  backdrop-filter: blur(20px);
+
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.menu-toggle:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.menu-toggle:active {
+  transform: scale(0.96);
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 70%);
+  outline-offset: -4px;
+}
+
+/* ========================================
+MENU ICON
+======================================== */
+
+.menu-icon {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 26px;
+  height: 22px;
+
+  gap: 7px;
+}
+
+.menu-icon span {
+  display: block;
+
+  width: 100%;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: var(--text);
+
+  transform-origin: center;
+
+  transition: transform var(--transition);
+}
+
+.menu-toggle.open .menu-icon span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.menu-toggle.open .menu-icon span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* ========================================
+BACKGROUND OVERLAY
+======================================== */
+
+.background {
+  position: fixed;
+
+  top: 44px;
+  left: 44px;
+
+  z-index: 5;
+
+  width: 88px;
+  height: 88px;
+
+  border-radius: 50%;
+
+  background: var(--menu-overlay);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate(-50%, -50%) scale(0.05);
+
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 500ms ease,
+    visibility 0s linear 500ms;
+}
+
+.background.open {
+  width: 300vh;
+  height: 300vh;
+
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, -50%) scale(1);
+
+  transition-delay: 0s;
+}
+
+/* ========================================
+NAVIGATION MENU
+======================================== */
+
+.menu {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 7;
+
+  display: flex;
+  align-items: center;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--menu-transition),
+    visibility 0s linear var(--menu-transition);
+}
+
+.menu.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition-delay: 0s;
+}
+
+/* ========================================
+NAVIGATION
+======================================== */
+
+.menu nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: min(500px, 80vw);
+
+  margin-left: clamp(100px, 12vw, 180px);
+}
+
+.menu nav:hover > a:not(:hover) {
+  opacity: 0.25;
+}
+
+.menu nav > a:hover {
+  opacity: 1;
+  transform: translateX(8px);
+}
+
+.menu a {
+  display: block;
+
+  width: 100%;
+
+  padding: 14px 0;
+
+  color: var(--text);
+
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+
+  text-decoration: none;
+  text-transform: capitalize;
+
+  opacity: 0;
+
+  transform: translateY(24px);
+
+  transition:
+    opacity 350ms ease,
+    transform 350ms var(--transition),
+    color 250ms ease;
+
+  transition-delay: var(--delay, 0ms);
+}
+
+.menu.open a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu a:focus-visible {
+  opacity: 1;
+
+  outline: 2px solid rgb(255 255 255 / 70%);
+  outline-offset: 8px;
+}
+
+/* ========================================
+CONTENT
+======================================== */
+
+.content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 100vh;
+
+  padding: 100px 15%;
+
+  background: linear-gradient(rgb(10 15 20 / 0%) 0%, rgb(10 15 20 / 100%) 100%);
+
+  transition:
+    filter 500ms ease,
+    transform 500ms var(--transition);
+}
+
+.content.open {
+  filter: blur(10px);
+  transform: scale(0.99);
+}
+
+.content h2 {
+  margin-bottom: 20px;
+
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.content p {
+  max-width: 800px;
+
+  color: var(--text-muted);
+
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* ========================================
+RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    width: 72px;
+    height: 72px;
+  }
+
+  .background {
+    top: 36px;
+    left: 36px;
+
+    width: 72px;
+    height: 72px;
+  }
+
+  .menu nav {
+    width: calc(100% - 80px);
+    margin-left: 80px;
+  }
+
+  .menu a {
+    font-size: clamp(30px, 9vw, 44px);
+  }
+
+  .content {
+    padding: 100px 8%;
+  }
+}
+
+/* ========================================
+REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
