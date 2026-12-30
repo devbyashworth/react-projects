@@ -1,0 +1,478 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #1a1c22;
+  --card-background: #0f161d;
+  --text-primary: #f4f4f6;
+  --text-secondary: #9b9ba1;
+  --border: rgb(255 255 255 / 8%);
+  --border-hover: rgb(255 255 255 / 14%);
+  --surface: rgb(255 255 255 / 5%);
+  --surface-hover: rgb(255 255 255 / 9%);
+  --accent: #ffffff;
+  --radius-card: 24px;
+  --transition: 0.65s ease-in-out;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(59, 130, 246, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(139, 92, 246, 0.08),
+      transparent 35%
+    ),
+    var(--background);
+
+  color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ========================================
+   PAGE
+======================================== */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ========================================
+   CARD
+======================================== */
+
+.card {
+  position: relative;
+  width: min(660px, 100%);
+  height: 440px;
+  overflow: hidden;
+
+  border: 8px solid #fefefe;
+  border-radius: var(--radius-card);
+
+  background: #fefefe;
+  box-shadow: 0 25px 70px rgb(0 0 0 / 30%);
+}
+
+/* ========================================
+   CARD BACKGROUND / IMAGE
+======================================== */
+
+.card-bg {
+  position: absolute;
+  inset: 0 auto 0 0;
+
+  width: 50%;
+  z-index: 2;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(rgb(0 0 0 / 20%), rgb(0 0 0 / 20%)),
+    url("./hero.png") center / cover no-repeat;
+
+  transform: translateX(0);
+  transition: var(--transition);
+}
+
+.card-bg.login {
+  transform: translateX(100%);
+}
+
+/* ========================================
+   HERO PANELS
+======================================== */
+
+.hero {
+  position: absolute;
+
+  width: 50%;
+  height: 100%;
+
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 0 24px;
+
+  text-align: center;
+  color: #f9f9f9;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: var(--transition);
+}
+
+.hero.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero.register {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.hero.register.active {
+  transform: translateX(0);
+}
+
+.hero.login {
+  left: 50%;
+  transform: translateX(100%);
+}
+
+.hero.login.active {
+  transform: translateX(0);
+}
+
+.hero h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.hero p {
+  max-width: 260px;
+
+  margin-bottom: 6px;
+
+  opacity: 0.85;
+
+  line-height: 1.5;
+}
+
+.hero button {
+  padding: 12px 40px;
+
+  border: 1px solid #f9f9f9;
+  border-radius: 32px;
+
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.hero button:hover {
+  background: #f9f9f9;
+  color: #212625;
+}
+
+.hero button:active {
+  transform: scale(0.97);
+}
+
+.hero button:focus-visible,
+.form button:focus-visible,
+.sso a:focus-visible,
+.forgot-password:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.form {
+  position: absolute;
+
+  width: 50%;
+  height: 100%;
+
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 32px;
+
+  background: #fefefe;
+  color: #212625;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: var(--transition);
+}
+
+.form.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.form.register {
+  left: 50%;
+  transform: translateX(-100%);
+}
+
+.form.register.active {
+  transform: translateX(0);
+}
+
+.form.login {
+  left: 0;
+  transform: translateX(100%);
+}
+
+.form.login.active {
+  transform: translateX(0);
+}
+
+.form h2 {
+  color: #212625;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.form p {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   SOCIAL BUTTONS
+======================================== */
+
+.sso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sso a {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #ddd;
+  border-radius: 50%;
+
+  color: #212625;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.sso a:hover {
+  background: #212625;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+.form form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.form input {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  background: #f8f8f8;
+  color: #212625;
+
+  font: inherit;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form input:focus {
+  border-color: #555;
+  box-shadow: 0 0 0 3px rgb(33 38 37 / 10%);
+}
+
+.form input::placeholder {
+  color: #999;
+}
+
+.form button {
+  margin-top: 6px;
+
+  padding: 12px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: #212625;
+  color: #fff;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+.form button:hover {
+  background: #000;
+}
+
+.form button:active {
+  transform: scale(0.98);
+}
+
+.forgot-password {
+  align-self: flex-end;
+
+  margin-top: -2px;
+
+  color: #555;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+
+  border: 0;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 16px;
+  }
+
+  .card {
+    height: 520px;
+    border-width: 6px;
+  }
+
+  .hero,
+  .form {
+    width: 100%;
+  }
+
+  .card-bg {
+    width: 100%;
+    height: 50%;
+  }
+
+  .card-bg.login {
+    transform: translateY(100%);
+  }
+
+  .hero.register,
+  .hero.login,
+  .form.register,
+  .form.login {
+    left: 0;
+    transform: translateY(100%);
+  }
+
+  .hero.register.active,
+  .hero.login.active {
+    transform: translateY(0);
+  }
+
+  .form.register.active,
+  .form.login.active {
+    transform: translateY(0);
+  }
+
+  .hero {
+    height: 50%;
+    top: 0;
+  }
+
+  .form {
+    height: 50%;
+    bottom: 0;
+    padding: 24px;
+  }
+}
